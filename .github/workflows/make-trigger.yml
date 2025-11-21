@@ -1,0 +1,21 @@
+name: Make Trigger Every 10 Seconds
+
+on:
+  schedule:
+    - cron: "* * * * *"   # Run once every minute
+  workflow_dispatch:       # Manual trigger button
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Loop every 10 seconds
+        run: |
+          for i in {1..6}
+          do
+            echo "Triggering Make.com..."
+            curl -X POST "https://hook.us2.make.com/re5gtiye3m3nrpwfr8uvppgpfqrrtbld" \
+              -H "Content-Type: application/json" \
+              -d "{\"trigger\":true,\"ts\":\"$(date +%s)\"}"
+            sleep 10
+          done
